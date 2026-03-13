@@ -1,0 +1,147 @@
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  --primary-font: "Berkshire Swash", serif;
+  --outfit-font: "outfit", sans-serif;
+  --pages-font: "Amaranth", sans-serif;
+
+  --bg-primary-color: #73260a;
+  --bg-white: #ffffff;
+  --bg-secondary-color: #f27c36;
+  --bg-black: #000000;
+  --bg-green-whtsapp: #22ce58;
+  --bg-sect-bg: #f1e9e6;
+  --bg-box-bg: #dfd8d5;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--outfit-font);
+  color: var(--bg-primary-color);
+  max-width: 1920px;
+}
+
+h1,
+h2 {
+  font-family: var(--primary-font);
+  color: var(--bg-primary-color);
+}
+
+ul,
+a {
+  list-style-type: none;
+  text-decoration: none;
+}
+
+li {
+  display: inline-block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+sub {
+  bottom: 0;
+}
+
+a {
+  transition: all 0.5s ease;
+}
+
+span {
+  display: inline-block;
+}
+
+button {
+  transition: all 0.3s ease-in;
+  border: none;
+  outline: none;
+}
+
+input {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+textarea {
+  resize: none;
+  overflow: hidden;
+}
+
+
+/* Input:number inc/dec Button Remover   */
+input[type="number"] {
+  -moz-appearance: textfield;
+  /* Firefox */
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  /* Chrome, Safari, Edge */
+  margin: 0;
+}
+
+.form-control {
+  border: none;
+}
+
+.form-control:focus {
+  box-shadow: none;
+}
+
+/* Removing Accordion custom Styling --s */
+
+/* Remove background, borders, and icon styles */
+.accordion-button {
+  border: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  padding: 0;
+  font-weight: 400;
+  border-radius: 15px;
+}
+
+/* Remove the chevron icon */
+.accordion-button::after {
+  background: none !important;
+  content: url(../images/arrow-down.png);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Remove border and background from accordion items */
+.accordion-item {
+  border: none !important;
+  /* background: transparent !important; */
+}
+
+/* Remove border and padding from accordion body */
+.accordion-body {
+  border: none !important;
+  /* background: transparent !important; */
+  padding: 0;
+}
+
+/* Prevent hover/focus color change */
+.accordion-button:not(.collapsed) {
+  /* background: none !important; */
+  color: inherit !important;
+}
+
+/* Removing Accordion custom Styling --e */

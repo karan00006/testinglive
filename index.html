@@ -1,28 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AJAX</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Email Verification System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5a67d8;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
 </head>
-
 <body>
-    <section class="sect">
-        <div class="header">
-            <h2>AJAX</h2>
-        </div>
-        <div class="ajax">
-            <div id="content">
-
+    <div class="container">
+        <h2>Email Verification</h2>
+        <form id="emailForm">
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
             </div>
-            <div id="email">
+            <button type="submit" id="sendBtn">Send Verification Email</button>
+        </form>
+        <div id="message" class="message"></div>
+    </div>
 
-            </div>
-        </div>
-    </section>
-    <script src="/assets/js/main.js"></script>
+    <script>
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const sendBtn = document.getElementById('sendBtn');
+            const message = document.getElementById('message');
+            
+            // Disable button and show loading
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Sending...';
+            
+            // Send email using AJAX
+            fetch('send_email.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'email=' + encodeURIComponent(email)
+            })
+            .then(response => response.text())
+            .then(data => {
+                message.textContent = data;
+                message.className = 'message success';
+                message.style.display = 'block';
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Send Verification Email';
+            })
+            .catch(error => {
+                message.textContent = 'Error sending email. Please try again.';
+                message.className = 'message error';
+                message.style.display = 'block';
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Send Verification Email';
+            });
+        });
+    </script>
 </body>
-
 </html>

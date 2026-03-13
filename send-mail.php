@@ -1,5 +1,5 @@
 <?php
-    // send-mail.php by clicking the button in register button the email will be sent to the user for verification
+    // send-mail.php by clicking the button in register button
     require 'vendor/autoload.php';
 
     use PHPMailer\PHPMailer\PHPMailer;
